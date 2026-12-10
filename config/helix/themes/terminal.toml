@@ -1,0 +1,11 @@
+inherits = "catppuccin_mocha"
+
+"ui.background" = { fg = "text" }
+"ui.statusline" = { fg = "subtext1", bg = "term" }
+"ui.statusline.inactive" = { fg = "surface2", bg = "term" }
+"ui.bufferline" = { fg = "subtext0", bg = "term" }
+"ui.bufferline.active" = { fg = "lavender", underline = { color = "lavender", style = "line" } }
+"ui.bufferline.background" = { bg = "term" }
+
+[palette]
+term = "#222226"

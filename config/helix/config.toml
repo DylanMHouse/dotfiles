@@ -1,0 +1,26 @@
+theme = "terminal"
+
+[editor]
+line-number = "relative"
+mouse = false
+
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+
+# Typical ZQ save-quit
+[keys.normal.Z]
+Z = ":write-quit"
+Q = ":quit!"
+
+[editor.statusline]
+left = ["mode", "spinner", "file-name", "read-only-indicator", "file-modification-indicator"]
+center = []
+right = ["diagnostics", "selections", "register", "file-type", "separator", "position", "separator", "spacer", "position-percentage", "spacer"]
+separator = "│"
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"

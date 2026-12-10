@@ -15,6 +15,8 @@
   
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelParams = [ "acpi_backlight=native" ];
+
 
   networking.hostName = hostname;
   networking.networkmanager.enable = true;
@@ -89,12 +91,21 @@
   programs.ssh.startAgent = true;
 
   virtualisation.libvirtd.enable = true;
+
+  virtualisation.libvirtd.qemu = {
+    package = pkgs.qemu_kvm;
+    swtpm.enable = true;
+  };
+  
   programs.virt-manager.enable = true;
   virtualisation.spiceUSBRedirection.enable = true;
 
   environment.systemPackages = with pkgs; [
     kitty
     git
+    joplin-desktop
+    tmux
+    helix
   ];
 
   # Floorp browser. nixpkgs dropped it in November 2026, so it's the official,
@@ -107,6 +118,18 @@
     update.auto = {
       enable = true;
       onCalendar = "daily";
+    };
+  };
+
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = [ "*" ];
+      settings = {
+        main = {
+          capslock = "overload(control, esc)";
+        };
+      };
     };
   };
 

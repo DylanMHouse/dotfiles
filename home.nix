@@ -16,6 +16,8 @@ let
     noctalia = "noctalia";
     kitty = "kitty";
     fish = "fish";
+    helix = "helix";
+    tmux = "tmux";
   };
 in
 {
