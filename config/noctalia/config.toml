@@ -1,2 +1,15 @@
 [wallpaper]
 directory = "/home/dylan/Documents/wallpaper"
+
+[bar.default]
+start = ["launcher", "wallpaper", "workspaces"]
+center = ["clock"]
+end    = ["screenshot", "media", "tray", "notifications"]
+
+[shell.screenshot]
+save_to_file = true
+directory = "~/Documents/Screenshots"
+format = "png"
+copy_to_clipboard = true
+annotate = true
+freeze_screen = true

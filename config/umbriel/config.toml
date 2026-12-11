@@ -10,6 +10,9 @@ autostart = ["noctalia"]
 # grabs Super first (e.g. the host desktop around a VM window).
 # mod_key = "Super"
 
+[appearance]
+opaque_fullscreen = false
+
 [input.keyboard]
 layout = "gb"
 
@@ -61,8 +64,8 @@ layout = "gb"
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
-"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+M" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
@@ -89,21 +92,6 @@ layout = "gb"
 # Optional live window overview, independent of the workspace overview.
 # "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 
-# Workspaces
-# Default binds use positional `--index` slots on the current output (for dynamic workspaces).
-# For global named workspaces (e.g. `workspaces = ["1", "2"]` or `[[workspace]]`), drop `--index`:
-#   "Mod+1" = "workspace-switch 1"            # jump to named workspace "1" on whichever output holds it
-#   "Mod+1" = "workspace-switch 1 --create"   # or create "1" on demand if not declared
-#   "Mod+Ctrl+1" = "workspace-switch 1 --pull" # move "1" onto this output, wherever it is
-# Move the whole workspace, retaining its name, layout, and windows.
-# "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
-# "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
-# "Mod+Ctrl+W" = "workspace-move-to-output current WEB"
-# Return a moved workspace (or all moved workspaces) to its home output.
-# "Mod+Ctrl+H" = "workspace-return-home"
-# "Mod+Ctrl+Shift+H" = "workspace-return-home --all"
-# Swap the active workspace's windows with position 3, keeping their layout. Names stay in place.
-# "Mod+Ctrl+3" = "workspace-swap --index 3"
 "Mod+1" = "workspace-switch --index 1"
 "Mod+2" = "workspace-switch --index 2"
 "Mod+3" = "workspace-switch --index 3"
@@ -127,3 +115,5 @@ layout = "gb"
 "Mod+Space" = "scratchpad-toggle"
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 "Mod+Tab" = "scratchpad-focus-next"
+
+"Print"    = "spawn noctalia msg screenshot-region"

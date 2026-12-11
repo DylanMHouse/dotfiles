@@ -5,11 +5,18 @@ line-number = "relative"
 mouse = false
 
 
+[editor.auto-save]
+after-delay.enable = true
+after-delay.timeout = 500
+
 [editor.cursor-shape]
 insert = "bar"
 normal = "block"
 select = "underline"
 
+
+[keys.normal.space]
+v = ":sh kitty @ launch --location=vsplit --cwd=current mlux -w %{buffer_name}"
 
 # Typical ZQ save-quit
 [keys.normal.Z]

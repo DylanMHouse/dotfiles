@@ -106,6 +106,9 @@
     joplin-desktop
     tmux
     helix
+    wineWow64Packages.stable
+    (pkgs.callPackage ./bham-vpn/package.nix { })
+    (pkgs.callPackage ./mlux/package.nix { })
   ];
 
   # Floorp browser. nixpkgs dropped it in November 2026, so it's the official,
