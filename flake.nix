@@ -1,5 +1,5 @@
 {
-  description = "NixOS from Scratch: Umbriel + Noctalia";
+  description = "Dylan House's NixOS main flake configuration. Includes the noctalia suite.";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

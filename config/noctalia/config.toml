@@ -4,7 +4,8 @@ directory = "/home/dylan/Documents/wallpaper"
 [bar.default]
 start = ["launcher", "wallpaper", "workspaces"]
 center = ["clock"]
-end    = ["screenshot", "media", "tray", "notifications"]
+end    = ["screenshot", "media", "tray", "notifications", "battery", "session"]
+background_opacity = 0.7
 
 [shell.screenshot]
 save_to_file = true

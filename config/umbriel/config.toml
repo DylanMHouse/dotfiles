@@ -6,8 +6,6 @@
 
 [general]
 autostart = ["noctalia"]
-# Mod in the keybinds below. Super by default; set "Alt" if something else
-# grabs Super first (e.g. the host desktop around a VM window).
 # mod_key = "Super"
 
 [appearance]
@@ -23,6 +21,7 @@ layout = "gb"
 
 # Applications and session
 "Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+W" = { action = "spawn one.ablaze.floorp", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
@@ -80,7 +79,7 @@ layout = "gb"
 "Mod+Ctrl+Period" = "window-consume-from-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
-"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
 "Mod+WheelUp" = "window-focus-left"

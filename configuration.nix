@@ -10,9 +10,7 @@
 
   imports = [ ./hardware-configuration.nix ];
 
-  # Boot loader, for the VM, which boots legacy BIOS. On a UEFI machine (the
-  # laptop) delete these three lines and uncomment the two systemd-boot ones.
-  
+ 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelParams = [ "acpi_backlight=native" ];
@@ -103,12 +101,11 @@
   environment.systemPackages = with pkgs; [
     kitty
     git
-    joplin-desktop
     tmux
     helix
     wineWow64Packages.stable
-    (pkgs.callPackage ./bham-vpn/package.nix { })
-    (pkgs.callPackage ./mlux/package.nix { })
+    (pkgs.callPackage ./modules/bham-vpn/package.nix { })
+    (pkgs.callPackage ./modules/mlux/package.nix { })
   ];
 
   # Floorp browser. nixpkgs dropped it in November 2026, so it's the official,
