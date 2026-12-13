@@ -61,6 +61,10 @@
     settings.keyboard.layout = "gb";
   };
 
+  services.mullvad-vpn = {
+    enable = true;
+    gui.enable = true;
+  };
  
   programs.noctalia = {
     enable = true;
@@ -98,6 +102,7 @@
 
   environment.systemPackages = with pkgs; [
     kitty
+    firefox
     git
     tmux
     helix
@@ -106,20 +111,7 @@
     (pkgs.callPackage ./modules/mlux/package.nix { })
   ];
 
-  # Floorp browser. nixpkgs dropped it in November 2026, so it's the official,
-  # verified Flathub build, installed by nix-flatpak on rebuild/boot and
-  # updated daily. Open it from the Noctalia launcher.
-  services.flatpak = {
-    enable = true;
-    # Flathub app IDs; add more here.
-    packages = [ "one.ablaze.floorp" ];
-    update.auto = {
-      enable = true;
-      onCalendar = "daily";
-    };
-  };
-
-  services.keyd = {
+    services.keyd = {
     enable = true;
     keyboards.default = {
       ids = [ "*" ];

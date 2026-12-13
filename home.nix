@@ -9,10 +9,7 @@ let
   dotfiles = "${config.home.homeDirectory}/nixos-dotfiles/config";
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
 
-  # Folders in ./config, linked into ~/.config. They are symlinks to this
-  # repo, not copies: edits apply without a rebuild, and Noctalia's settings
-  # panel saves straight into config/noctalia.
-  configs = {
+    configs = {
     umbriel = "umbriel";
     noctalia = "noctalia";
     kitty = "kitty";
@@ -74,6 +71,18 @@ in
     };
   };
   programs.khal.enable = true;
+
+  programs.zathura = {
+    enable = true;
+    package = pkgs.zathura.override {
+      plugins = with pkgs.zathuraPkgs; [
+        zathura_pdf_mupdf
+        zathura_djvu
+        zathura_ps
+        zathura_cb
+      ];
+    };
+  };
 
   home.packages = [
     myRstudio
