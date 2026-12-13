@@ -14,3 +14,12 @@ format = "png"
 copy_to_clipboard = true
 annotate = true
 freeze_screen = true
+
+[calendar]
+enabled = true
+
+[calendar.account.local_vdir]
+type = "vdir"
+name = "Local Calendars"
+path = "~/.local/share/calendars"
+calendars = []

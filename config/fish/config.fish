@@ -6,7 +6,6 @@ if status is-interactive
     # No "Welcome to fish" message.
     set -g fish_greeting
 
-  
     abbr -a nrs 'sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos'
     abbr -a nfu 'nix flake update --flake ~/nixos-dotfiles'
     abbr -a ngc 'sudo nix-collect-garbage --delete-older-than 14d'
@@ -21,5 +20,3 @@ if status is-interactive
     alias btw 'echo i use nixos, btw'
     alias dots 'cd ~/nixos-dotfiles'
 end
-
-

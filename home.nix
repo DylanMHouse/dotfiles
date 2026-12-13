@@ -1,4 +1,5 @@
 {
+  pkgs,
   config,
   username,
   ...
@@ -19,11 +20,34 @@ let
     helix = "helix";
     tmux = "tmux";
   };
+
+  rLibs = with pkgs.rPackages; [
+    tidyverse
+    rmarkdown
+    knitr
+    data_table
+    devtools
+    futurize
+    DESeq2
+    Seurat
+    bambu
+  ];
+
+  myRstudio = pkgs.rstudioWrapper.override { packages = rLibs; };
+  myR       = pkgs.rWrapper.override       { packages = rLibs; };
 in
 {
   home.username = username;
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.11";
+
+  home.sessionVariables = {
+    NXF_HOME = "${config.xdg.dataHome}/nextflow";
+    NXF_TEMP = "${config.xdg.dataHome}/nextflow/temp";
+    NXF_WORK = "${config.xdg.dataHome}/nextflow/work";
+    R_LIBS_USER = "${config.xdg.dataHome}/R"; # Get rid of R dir in home.
+  };
+
 
   xdg.configFile = builtins.mapAttrs (name: subpath: {
     source = create_symlink "${dotfiles}/${subpath}";
@@ -35,7 +59,26 @@ in
       email = "d.housexyz@proton.me";
       name = "Dylan House";
     };
-  }; 
+  };
+
+  programs.discord = {
+    enable = true;
+  };
+
+  accounts.calendar = {
+    basePath = ".local/share/calendars";
+    accounts.personal = {
+      primary = true;
+      local = { type = "filesystem"; fileExt = ".ics"; };
+      khal = { enable = true; type = "calendar"; };
+    };
+  };
+  programs.khal.enable = true;
+
+  home.packages = [
+    myRstudio
+    myR
+  ];
 
   # Shell aliases (nrs, btw, ...) live in config/fish/config.fish.
 }

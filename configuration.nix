@@ -20,6 +20,9 @@
   networking.networkmanager.enable = true;
   hardware.enableRedistributableFirmware = true;
 
+  nix.settings.use-xdg-base-directories = true;
+  nixpkgs.config.allowUnfree = true;
+
   time.timeZone = "Europe/London";
   i18n.defaultLocale = "en_GB.UTF-8";
   console.keyMap = "uk";
@@ -57,11 +60,6 @@
     enable = true;
     settings.keyboard.layout = "gb";
   };
-
-  # Lets Umbriel start on a VM display without 3D acceleration, drawing in
-  # software (slow, may flicker). Where a real GPU is found it has no effect,
-  # so it's harmless on the laptop; delete it once the VM has 3D.
-  environment.sessionVariables.WLR_RENDERER_ALLOW_SOFTWARE = "1";
 
  
   programs.noctalia = {
