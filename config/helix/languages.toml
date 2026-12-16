@@ -8,3 +8,26 @@ name = "python"
 language-servers = ["ruff", "basedpyright"]
 auto-format = true
 
+
+[language-server.nextflow-ls]
+command = "nextflow-language-server"
+
+[[language]]
+name = "nextflow"
+scope = "source.nextflow"
+file-types = ["nf", { glob = "nextflow.config" }, { glob = "*.nf.config" }]
+roots = ["nextflow.config", "main.nf"]
+comment-tokens = ["//"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 2, unit = "  " }
+language-servers = ["nextflow-ls"]
+grammar = "nextflow"
+
+[[grammar]]
+name = "nextflow"
+source = { git = "https://github.com/nextflow-io/tree-sitter-nextflow", rev = "b27430d88bf201d559dc1be426988388da8e5a54" }
+
+[[language]]
+name = "snakemake"
+auto-format = true
+formatter = { command = "snakefmt", args = ["-"] }

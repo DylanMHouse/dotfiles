@@ -1,6 +1,7 @@
 # Options: https://search.nixos.org/options
 {
   pkgs,
+  lib,
   username,
   hostname,
   ...
@@ -52,6 +53,14 @@
     ];
   };
 
+
+  nixpkgs.config.allowUnfreePredicate = pkg:
+  builtins.elem (lib.getName pkg) [ "steam" "steam-unwrapped" ];
+
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;   # optional, for Remote Play
+  };
  
   programs.umbriel.enable = true;
 
@@ -106,10 +115,13 @@
     git
     tmux
     helix
+    snakefmt
     wineWow64Packages.stable
+    euro-office-desktopeditors
     (pkgs.callPackage ./modules/bham-vpn/package.nix { })
     (pkgs.callPackage ./modules/mlux/package.nix { })
-  ];
+    (pkgs.callPackage ./modules/nextflow-ls/package.nix { })
+   ];
 
     services.keyd = {
     enable = true;

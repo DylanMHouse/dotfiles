@@ -31,3 +31,14 @@ separator = "│"
 mode.normal = "NORMAL"
 mode.insert = "INSERT"
 mode.select = "SELECT"
+
+# Nextflow checks (no DAP exists for Nextflow)
+[keys.normal.space.n]
+l = ":sh nextflow lint %{buffer_name}"
+p = ":sh nextflow run %{buffer_name} -preview"
+s = ":sh nextflow run %{buffer_name} -stub-run"
+
+# Snakemake checks (no DAP exists for Snakemake)
+[keys.normal.space.s]
+l = ":sh snakemake --lint -s %{buffer_name}"
+d = ":sh snakemake -n -s %{buffer_name}"
