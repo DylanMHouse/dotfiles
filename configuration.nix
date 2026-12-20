@@ -23,6 +23,7 @@
 
   nix.settings.use-xdg-base-directories = true;
   nixpkgs.config.allowUnfree = true;
+  security.sudo-rs.enable = true;
 
   time.timeZone = "Europe/London";
   i18n.defaultLocale = "en_GB.UTF-8";
