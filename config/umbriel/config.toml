@@ -6,6 +6,7 @@
 
 [general]
 autostart = ["noctalia"]
+show_cheatsheet = false
 # mod_key = "Super"
 
 [appearance]
@@ -21,7 +22,7 @@ layout = "gb"
 
 # Applications and session
 "Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod+W" = { action = "spawn firefox", repeat = false }
+"Mod+W" = { action = "spawn helium", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
