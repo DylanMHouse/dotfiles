@@ -54,13 +54,9 @@
     ];
   };
 
-
-  nixpkgs.config.allowUnfreePredicate = pkg:
-  builtins.elem (lib.getName pkg) [ "steam" "steam-unwrapped" ];
-
-  programs.steam = {
+    programs.steam = {
     enable = true;
-    remotePlay.openFirewall = true;   # optional, for Remote Play
+    extraPackages = [ pkgs.hidapi ];
   };
  
   programs.umbriel.enable = true;
