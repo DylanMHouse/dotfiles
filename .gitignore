@@ -2,3 +2,4 @@ result
 result-*
 # fish keeps machine-specific state here
 config/fish/fish_variables
+hardware-configuration.nix
