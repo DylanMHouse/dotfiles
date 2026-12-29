@@ -1,13 +1,6 @@
-# Umbriel config, linked to ~/.config/umbriel/config.toml.
-# Changes apply on save, except `autostart`, which needs a new session.
-# Reference: https://docs.noctalia.dev/umbriel/configuration/
-# Umbriel's default keybinds live in its packaged starting config
-# (examples/config.toml), which this file replaces, so they're copied below.
-
 [general]
 autostart = ["noctalia"]
 show_cheatsheet = false
-# mod_key = "Super"
 
 [appearance]
 opaque_fullscreen = false
@@ -22,7 +15,7 @@ layout = "gb"
 
 # Applications and session
 "Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod+W" = { action = "spawn helium", repeat = false }
+"Mod+W" = { action = "spawn zen-beta", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"

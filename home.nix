@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   config,
   username,
@@ -34,7 +35,10 @@ let
   myR       = pkgs.rWrapper.override       { packages = rLibs; };
 in
 {
-
+  imports = [
+    inputs.zen-browser.homeModules.beta
+  ];
+  
   home.username = username;
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.11";
@@ -57,6 +61,11 @@ in
       email = "d.housexyz@proton.me";
       name = "Dylan House";
     };
+  };
+
+  programs.zen-browser = {
+    enable = true;
+    setAsDefaultBrowser = true;
   };
 
     programs.discord = {

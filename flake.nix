@@ -18,11 +18,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-
-    helium-flake = {
-      url = "github:oxcl/nix-flake-helium-browser";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
    };
 
   outputs =
@@ -37,8 +32,6 @@
         specialArgs = { inherit username hostname; };
         modules = [
           ./configuration.nix
-
-          inputs.helium-flake.nixosModules.default
           inputs.umbriel.nixosModules.default
           inputs.noctalia.nixosModules.default
           inputs.luciole.nixosModules.default
@@ -47,7 +40,7 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit username hostname; };
+            home-manager.extraSpecialArgs = { inherit username hostname inputs; };
             home-manager.users.${username} = import ./home.nix;
             home-manager.backupFileExtension = "backup";
           }

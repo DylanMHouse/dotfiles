@@ -61,33 +61,7 @@
  
   programs.umbriel.enable = true;
 
-  programs.helium = {
-    enable = true;
-
-    flags = [
-      "--disable-gpu"
-      "--ozone-platform-hint=auto"
-    ];
-
-    policies = {
-      "BrowserSignin" = 0;
-      "PasswordManagerEnabled" = false;
-      "SyncDisabled" = true;
-      "SpellcheckEnabled" = true;
-      "SpellcheckLanguage" = [ "en-GB" ];
-      "DefaultSearchProviderSearchURL" = "https://kagi.com/search?q={searchTerms}";
-      "ExtensionInstallForcelist" = [      # Pre-install extensions
-        "cjpalhdlnbpafiamejdnhcphjbkeiagm" # ublock
-        "aeblfdkhhhdcdjpifhhbdiojplfjncoa" # 1Password
-        "cdglnehniifkbagbbombnjghhcihifij" # Kagi Search
-        "eimadpbcbfnmbkopoojfekhnkhdbieeh" # Dark Reader
-        "clngdbkpkpeebahjckkjfobafhncgmne" # Stylus
-        
-        "hjkogpcplmlmocgdpcfalkjagnbeonoc" # D&D Custom
-      ];
-    };
-  };
- 
+   
   services.displayManager.noctalia-greeter = {
     enable = true;
     settings.keyboard.layout = "gb";
