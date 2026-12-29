@@ -141,6 +141,7 @@
     snakefmt
     wineWow64Packages.stable
     euro-office-desktopeditors
+    stremio-linux-shell
     (pkgs.callPackage ./modules/bham-vpn/package.nix { })
     (pkgs.callPackage ./modules/mlux/package.nix { })
     (pkgs.callPackage ./modules/nextflow-ls/package.nix { })

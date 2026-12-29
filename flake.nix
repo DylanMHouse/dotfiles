@@ -13,12 +13,17 @@
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
     noctalia-greeter.inputs.nixpkgs.follows = "nixpkgs";
 
-    helium-flake.url = "github:oxcl/nix-flake-helium-browser";
-    helium-flake.inputs.nixpkgs.follows = "nixpkgs";
-    # Installs Flatpak apps declaratively. Floorp is no longer in nixpkgs,
-    # so it comes from Flathub this way.
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
-  };
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
+    helium-flake = {
+      url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+   };
 
   outputs =
     { self, nixpkgs, home-manager, ... }@inputs:
@@ -38,7 +43,6 @@
           inputs.noctalia.nixosModules.default
           inputs.luciole.nixosModules.default
           inputs.noctalia-greeter.nixosModules.default
-          inputs.nix-flatpak.nixosModules.nix-flatpak
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

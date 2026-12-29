@@ -34,6 +34,7 @@ let
   myR       = pkgs.rWrapper.override       { packages = rLibs; };
 in
 {
+
   home.username = username;
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.11";
@@ -58,7 +59,7 @@ in
     };
   };
 
-  programs.discord = {
+    programs.discord = {
     enable = true;
   };
 
