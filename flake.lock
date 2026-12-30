@@ -101,6 +101,7 @@
     "nix-github-actions": {
       "inputs": {
         "nixpkgs": [
+          "shells",
           "poetry2nix",
           "nixpkgs"
         ]
@@ -218,6 +219,7 @@
         "flake-utils": "flake-utils",
         "nix-github-actions": "nix-github-actions",
         "nixpkgs": [
+          "shells",
           "nixpkgs"
         ],
         "systems": "systems_2",
@@ -245,10 +247,27 @@
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
-        "poetry2nix": "poetry2nix",
+        "shells": "shells",
         "umbriel": "umbriel",
         "zen-browser": "zen-browser"
       }
+    },
+    "shells": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "poetry2nix": "poetry2nix"
+      },
+      "locked": {
+        "path": "./shells",
+        "type": "path"
+      },
+      "original": {
+        "path": "./shells",
+        "type": "path"
+      },
+      "parent": []
     },
     "systems": {
       "locked": {
@@ -283,6 +302,7 @@
     "treefmt-nix": {
       "inputs": {
         "nixpkgs": [
+          "shells",
           "poetry2nix",
           "nixpkgs"
         ]
