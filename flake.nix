@@ -3,8 +3,12 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    hjem.url = "github:feel-co/hjem";
+    hjem.inputs.nixpkgs.follows = "nixpkgs";
+
+    agenix.url = "github:ryantm/agenix";
+    agenix.inputs.nixpkgs.follows = "nixpkgs";
 
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
@@ -16,35 +20,32 @@
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
     };
-   };
+  };
 
   outputs =
-    { self, nixpkgs, home-manager, ... }@inputs:
+    { self, nixpkgs, ... }@inputs:
     let
-  
       username = "dylan";
-      hostname = "nixos";
-    in
-    {
-      nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit username hostname; };
+
+      mkHost = hostname: nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit username hostname inputs; };
         modules = [
-          ./configuration.nix
+          ./hosts/${hostname}
+          ./hjem.nix
           inputs.umbriel.nixosModules.default
           inputs.noctalia.nixosModules.default
           inputs.luciole.nixosModules.default
           inputs.noctalia-greeter.nixosModules.default
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit username hostname inputs; };
-            home-manager.users.${username} = import ./home.nix;
-            home-manager.backupFileExtension = "backup";
-          }
+          inputs.agenix.nixosModules.default
+          inputs.hjem.nixosModules.default
         ];
+      };
+    in
+    {
+      nixosConfigurations = {
+        desktop = mkHost "desktop";
+        laptop = mkHost "laptop";
       };
     };
 }

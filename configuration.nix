@@ -1,5 +1,6 @@
 # Options: https://search.nixos.org/options
 {
+  inputs,
   pkgs,
   lib,
   username,
@@ -9,9 +10,6 @@
 
 {
 
-  imports = [ ./hardware-configuration.nix ];
-
- 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelParams = [ "acpi_backlight=native" ];
@@ -29,15 +27,7 @@
   i18n.defaultLocale = "en_GB.UTF-8";
   console.keyMap = "uk";
 
-  nixpkgs.config.allowUnfreePackages = [
-    "nvidia-x11"
-    "nvidia-settings"
-    "nvidia-kernel-modules"
-  ];
-
   hardware.graphics.enable = true;
-  services.xserver.videoDrivers = [ "nvidia" ];
-  hardware.nvidia.open = true; 
 
   users.users.${username} = {
     isNormalUser = true;
@@ -56,12 +46,22 @@
       "nix-command"
       "flakes"
     ];
-  
+
+    auto-optimise-store = true;
+
     extra-substituters = [ "https://noctalia.cachix.org" ];
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
+  nix.optimise.automatic = true;
 
     programs.steam = {
     enable = true;
@@ -115,20 +115,9 @@
   programs.virt-manager.enable = true;
   virtualisation.spiceUSBRedirection.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    kitty
-    tor-browser
-    git
-    tmux
-    helix
-    snakefmt
-    wineWow64Packages.stable
-    euro-office-desktopeditors
-    stremio-linux-shell
-    (pkgs.callPackage ./modules/bham-vpn/package.nix { })
-    (pkgs.callPackage ./modules/mlux/package.nix { })
-    (pkgs.callPackage ./modules/nextflow-ls/package.nix { })
-   ];
+  environment.systemPackages = [
+    inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
 
     services.keyd = {
     enable = true;

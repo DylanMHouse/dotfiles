@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // DeepSeek V4 Pro through the OpenCode Go/Pro subscription.
+  // For the direct DeepSeek provider, use "deepseek/deepseek-v4-pro".
+  "model": "opencode-go/deepseek-v4-pro",
+
+  // Use Fish for the terminal and shell tools.
+  "shell": "/run/current-system/sw/bin/fish"
+}

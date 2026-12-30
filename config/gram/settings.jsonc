@@ -1,0 +1,26 @@
+{
+  "vim_mode": true,
+  "base_keymap": "VSCode",
+  "theme": {
+    "mode": "system",
+    "light": "Rosé Pine Dawn",
+    "dark": "Tokyo Night"
+  },
+  "languages": {
+    "Bash": {
+      "language_servers": ["bash-language-server"]
+    },
+    "Go": {
+      "language_servers": ["gopls"]
+    },
+    "Python": {
+      "language_servers": ["basedpyright", "ruff"]
+    },
+    "R": {
+      "language_servers": ["r_language_server"]
+    },
+    "Rust": {
+      "language_servers": ["rust-analyzer"]
+    }
+  }
+}

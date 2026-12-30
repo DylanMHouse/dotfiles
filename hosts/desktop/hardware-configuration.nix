@@ -8,24 +8,29 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "thunderbolt" "usb_storage" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usbhid" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-amd" ];
+  boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/a336f8c8-06d3-4835-9db2-d79c5a82d202";
+    { device = "/dev/disk/by-uuid/efe816d1-25e5-489b-bf5b-41e7becf5cd8";
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/1634-9404";
+    { device = "/dev/disk/by-uuid/80E7-E0C1";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
+  fileSystems."/mnt/storage" =
+    { device = "/dev/disk/by-uuid/ac779d99-2757-4ea0-8642-f355c74c1f28";
+      fsType = "ext4";
+    };
+
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/d67f9b19-2b42-4ef6-adc9-afb15b0c6abb"; }
+    [ { device = "/dev/disk/by-uuid/b135ba3d-88f2-4e1e-8951-beef79a28f10"; }
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
