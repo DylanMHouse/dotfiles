@@ -1,0 +1,9 @@
+[tool.poetry]
+name = "python-shell"
+version = "0.1.0"
+description = "Python development shell managed with poetry2nix"
+authors = ["Dylan House"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.14"

@@ -21,6 +21,11 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    poetry2nix = {
+      url = "github:nix-community/poetry2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -41,11 +46,48 @@
           inputs.hjem.nixosModules.default
         ];
       };
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
+
+      forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+
+      mkPythonShell =
+        pkgs:
+        let
+          poetry2nix = inputs.poetry2nix.lib.mkPoetry2Nix { inherit pkgs; };
+          pythonEnv = poetry2nix.mkPoetryEnv {
+            projectDir = ./shells/python;
+            python = pkgs.python314;
+          };
+        in
+        pkgs.mkShell {
+          packages = [
+            pythonEnv
+            pkgs.poetry
+            pkgs.fish
+          ];
+
+          env.POETRY_VIRTUALENVS_CREATE = "false";
+
+          shellHook = ''
+            echo "Python $(python --version | cut -d' ' -f2) | $(poetry --version)"
+            if [[ $- == *i* ]]; then
+              exec ${pkgs.fish}/bin/fish
+            fi
+          '';
+        };
     in
     {
       nixosConfigurations = {
         desktop = mkHost "desktop";
         laptop = mkHost "laptop";
       };
+
+      devShells = forAllSystems (pkgs: {
+        default = mkPythonShell pkgs;
+        shells = mkPythonShell pkgs;
+      });
     };
 }
