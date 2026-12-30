@@ -2,6 +2,7 @@
 
 {
   packages = [
+    pkgs.krita
     pkgs.kitty
     pkgs.tor-browser
     pkgs.tmux
