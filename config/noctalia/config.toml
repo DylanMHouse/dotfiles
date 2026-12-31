@@ -7,6 +7,16 @@ center = ["clock"]
 end    = ["screenshot", "media", "tray", "notifications", "battery", "session"]
 background_opacity = 0.7
 
+margin_edge = 8
+margin_ends = "20%"
+radius = 17
+concave_edge_corners = false
+
+
+[widget.launcher]
+custom_image = "/run/current-system/sw/share/icons/hicolor/256x256/apps/nix-snowflake.png"
+custom_image_colorize = false
+
 [shell.screenshot]
 save_to_file = true
 directory = "~/Documents/Screenshots"
