@@ -1,4 +1,3 @@
-# Options: https://search.nixos.org/options
 {
   inputs,
   pkgs,
@@ -9,6 +8,9 @@
 }:
 
 {
+  imports = [ ./modules/gaming ];
+
+  systemSettings.gaming.enable = true;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -63,18 +65,16 @@
 
   nix.optimise.automatic = true;
 
-    programs.steam = {
-    enable = true;
-    extraPackages = [ pkgs.hidapi ];
-  };
- 
   programs.umbriel.enable = true;
 
    
   services.displayManager.noctalia-greeter = {
     enable = true;
-    settings.keyboard.layout = "gb";
+    settings = ./config/noctalia-greeter/greeter.toml;
   };
+
+  environment.etc."noctalia-greeter/wallpaper.jpg".source =
+    ./config/noctalia-greeter/wallpaper.jpg;
 
   services.mullvad-vpn = {
     enable = true;

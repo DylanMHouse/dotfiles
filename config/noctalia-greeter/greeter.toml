@@ -1,12 +1,7 @@
-# Noctalia Greeter configuration
-# Applied declaratively via services.displayManager.noctalia-greeter.settings.
-
 [keyboard]
 layout = "gb"
 
 [appearance.wallpaper]
-# Wallpaper is copied from config/noctalia-greeter/wallpaper.jpg into /etc
-# so the greeter user can read it (home directories are not accessible to it).
 path = "/etc/noctalia-greeter/wallpaper.jpg"
 fill_mode = "crop"
 
