@@ -42,3 +42,8 @@ s = ":sh nextflow run %{buffer_name} -stub-run"
 [keys.normal.space.s]
 l = ":sh snakemake --lint -s %{buffer_name}"
 d = ":sh snakemake -n -s %{buffer_name}"
+
+# Org mode files: Helix has built-in .org highlighting; export with Pandoc.
+[keys.normal.space.o]
+h = ":sh pandoc %{buffer_name} -s -o %{buffer_name}.html && zen-beta %{buffer_name}.html"
+p = ":sh pandoc --pdf-engine=typst %{buffer_name} -o %{buffer_name}.pdf && zathura %{buffer_name}.pdf"

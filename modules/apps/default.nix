@@ -7,6 +7,8 @@
     pkgs.tor-browser
     pkgs.tmux
     pkgs.helix
+    pkgs.pandoc
+    pkgs.typst
     pkgs.snakefmt
     pkgs.wineWow64Packages.stable
     pkgs.euro-office-desktopeditors
